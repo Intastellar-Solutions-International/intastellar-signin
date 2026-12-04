@@ -33,6 +33,7 @@
         })
 
         function logUserIn(token) {
+            console.log(token);
             document.querySelector("#profileImage").src = "";
             document.querySelector("#user-info").innerHTML = "";
             localStorage.setItem("user", JSON.stringify(token));

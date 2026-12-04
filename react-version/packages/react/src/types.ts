@@ -12,6 +12,11 @@ export interface IntastellarUser {
 export interface IntastellarAccount {
   user: IntastellarUser;
   token: string;
+  /**
+   * Long-lived refresh token. Only issued to apps (Entry=reactauth, see the
+   * React Native SDK); the web popup flow does not return one.
+   */
+  refreshToken?: string;
 }
 
 export interface IntastellarTheme {
