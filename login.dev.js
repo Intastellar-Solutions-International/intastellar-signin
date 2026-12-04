@@ -526,11 +526,9 @@ const Intastellar = {
                 styleSheet.rel = "stylesheet";
                 styleSheet.href = "https://account.api.intastellarsolutions.com/v1/insign/style.css";
 
-                if (window.location.href.indexOf("localhost") > -1 || window.location.href.indexOf("127.0.0") > -1) {
+                /* if (window.location.href.indexOf("localhost") > -1 || window.location.href.indexOf("127.0.0") > -1) {
                     styleSheet.href = "/v1/insign/style.css";
-                }
-
-                console.log(theme)
+                } */
 
                 document.head.appendChild(styleSheet);
                 const IntastellarButtonContainer = document.getElementById(element);
@@ -671,7 +669,6 @@ const Intastellar = {
                         'Content-Type': 'application/json',
                     }
                 }).then(e => e.json()).then(e => {
-
                     const user = e.user;
                     const user2 = e.user2;
                     const loginbtn = document.querySelector(".IntastellarSignin");
@@ -736,8 +733,18 @@ const Intastellar = {
                                 document.querySelector(".intastellar-popup-button").innerHTML = "Continue by choosing an account";
                             }
                         }
-                    } else {
-
+                    } else if (user != null && user2 == null) {
+                        // Personalize the plain trigger button too when
+                        // there's exactly one known signed-in account.
+                        intastellarLogo.classList.add("reverse");
+                        if (type == null || type == undefined || type == "") {
+                            intastellarSignInInfo.innerHTML = "Sign in as " + escapeHtml(user.name.first);
+                            intastellarSignInInfo.innerHTML += "<span class='email'>" + escapeHtml(user.email) + "</span>";
+                        } else if (type == "signup") {
+                            intastellarSignInInfo.innerHTML = "Sign up as " + escapeHtml(user.name.first);
+                            intastellarSignInInfo.innerHTML += "<span class='email'>" + escapeHtml(user.email) + "</span>";
+                        }
+                        loginbtn.innerHTML += "<img class='intastellar-userProfile' src='" + escapeHtml(user.image) + "' alt='user profile image'>";
                     }
 
                 }).catch(() => {
