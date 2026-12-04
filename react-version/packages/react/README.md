@@ -32,7 +32,8 @@ function App() {
 import { useIntastellar } from "@intastellar/signin-sdk-react";
 
 function MyComponent() {
-  const { users, isLoading, signin, logout, isSignedIn } = useIntastellar({
+  // `token` is the signed-in account's token (null when signed out)
+  const { users, token, isLoading, signin, logout, isSignedIn } = useIntastellar({
     clientId: "your-client-id",
   });
 

@@ -526,11 +526,9 @@ const Intastellar = {
                 styleSheet.rel = "stylesheet";
                 styleSheet.href = "https://account.api.intastellarsolutions.com/v1/insign/style.css";
 
-                if (window.location.href.indexOf("localhost") > -1 || window.location.href.indexOf("127.0.0") > -1) {
+                /* if (window.location.href.indexOf("localhost") > -1 || window.location.href.indexOf("127.0.0") > -1) {
                     styleSheet.href = "/v1/insign/style.css";
-                }
-
-                console.log(theme)
+                } */
 
                 document.head.appendChild(styleSheet);
                 const IntastellarButtonContainer = document.getElementById(element);

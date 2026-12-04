@@ -4,6 +4,8 @@ import { IntastellarUser, IntastellarAccount, IntastellarConfig, IntastellarErro
 
 export interface UseIntastellarReturn {
   users: IntastellarUser[];
+  /** The signed-in account's token (from the inta_acc cookie), or null. */
+  token: string | null;
   isLoading: boolean;
   error: string | null;
   signin: (email?: string) => Promise<void>;
@@ -13,6 +15,7 @@ export interface UseIntastellarReturn {
 
 export function useIntastellar(config: IntastellarConfig): UseIntastellarReturn {
   const [users, setUsers] = useState<IntastellarUser[]>([]);
+  const [token, setToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isSignedIn, setIsSignedIn] = useState(false);
@@ -52,9 +55,9 @@ export function useIntastellar(config: IntastellarConfig): UseIntastellarReturn 
       setError(null);
       const fetchedUsers = await IntastellarAPI.getUsers();
       setUsers(fetchedUsers);
-      const hasAppToken =
-        typeof document !== 'undefined' && !!getCookie('inta_acc');
-      setIsSignedIn(fetchedUsers.length > 0 || hasAppToken);
+      const appToken = getCookie('inta_acc') || null;
+      setToken(appToken);
+      setIsSignedIn(fetchedUsers.length > 0 || !!appToken);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load users');
     } finally {
@@ -68,6 +71,7 @@ export function useIntastellar(config: IntastellarConfig): UseIntastellarReturn 
       const expires = new Date();
       expires.setFullYear(expires.getFullYear() + 2);
       setCookie('inta_acc', token, getDomain(), expires);
+      setToken(token);
 
       if (config.loginCallback) {
         try {
@@ -152,7 +156,8 @@ export function useIntastellar(config: IntastellarConfig): UseIntastellarReturn 
             const expires = new Date();
             expires.setFullYear(expires.getFullYear() + 2);
             setCookie('inta_acc', token, getDomain(), expires);
-            
+            setToken(token);
+
             // Handle callback or redirect
             if (config.loginCallback) {
               try {
@@ -222,6 +227,7 @@ export function useIntastellar(config: IntastellarConfig): UseIntastellarReturn 
       document.cookie = `inta_acc=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${domain};`;
     }
     setUsers([]);
+    setToken(null);
     setIsSignedIn(false);
     if (typeof window !== 'undefined') {
       window.location.reload();
@@ -234,6 +240,7 @@ export function useIntastellar(config: IntastellarConfig): UseIntastellarReturn 
 
   return {
     users,
+    token,
     isLoading,
     error,
     signin,
