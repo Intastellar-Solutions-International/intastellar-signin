@@ -378,8 +378,6 @@ function signin(email) {
                     e.account.user.birthday = birthday;
                     delete e.account.user[0];
                     const account = e.account;
-                    const success = new IntastellarSolutionsSDKSuccess("We´ve successfully send user data for: " + e.account.user.name.first);
-                    console.log(success.getCustomSuccessMessage());
                     setCookie("inta_acc", token, 2);
                     document.querySelector(".intastellar-popup-shadow").style.visibility = "hidden";
 
